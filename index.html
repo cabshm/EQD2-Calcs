@@ -15,7 +15,7 @@
       <p class="subhead">Not for clinical use. For educational and exploratory purposes.</p>
     </header>
     <section class="card" aria-labelledby="settings-title">
-      <h2 id="settings-title">Organ at risk and dose assumptions</h2>
+      <h2 id="settings-title">Organ at risk and dose assumptions <span>(Steps 1 and 2)</span></h2>
       <div class="fields oar-fields">
           <div><label for="oarSelect">Organ at risk</label><select id="oarSelect"></select></div>
           <div><label for="timeSelect">Time since previous treatment</label><select id="timeSelect">
@@ -33,14 +33,14 @@
 
     <div class="courses">
       <section class="card" aria-labelledby="course1-title">
-        <h2 id="course1-title">Course 1 <span>Previous treatment</span></h2>
+        <h2 id="course1-title">Course 1 <span>Previous treatment</span> <span>(Step 3)</span></h2>
         <div class="fields">
           <div><label for="dose1">Physical D0.1cc dose (Gy)</label><input id="dose1" type="number" min="0" step="0.01" value="50"></div>
           <div><label for="fx1">Fractions</label><input id="fx1" type="number" min="1" step="1" value="25"></div>
         </div>
       </section>
       <section class="card" aria-labelledby="course2-title">
-        <h2 id="course2-title">Course 2 <span>New reirradiation course</span></h2>
+        <h2 id="course2-title">Course 2 <span>New reirradiation course</span> <span>(Step 4)</span></h2>
         <div class="fields">
           <div><label for="dose2">Physical D0.1cc dose (Gy)</label><input id="dose2" type="number" min="0" step="0.01" value="30"></div>
           <div><label for="fx2">Fractions</label><input id="fx2" type="number" min="1" step="1" value="5"></div>
@@ -49,7 +49,7 @@
     </div>
 
     <section class="card" aria-labelledby="results-title">
-      <h2 id="results-title">Results</h2>
+      <h2 id="results-title">Results <span>(Step 5)</span></h2>
       <div class="results">
         <div class="metric">
           <div class="label">Course 1 D0.1cc EQD2</div>
@@ -89,7 +89,8 @@
         <li>Select the organ at risk (OAR) and the time elapsed since the previous treatment course ended.</li>
         <li>Review the suggested EQD2 D0.1cc limit and Time Recovery Factor (TRF). Both values are editable. Check the applicable literature for your scenario.</li>
         <li><strong>Course 1.</strong> Enter the previous physical D0.1cc dose to the selected OAR and the number of fractions delivered. The OAR selection fills in the α/β ratio, which you can edit. The ratio applies to both courses.</li>
-        <li><strong>Course 2.</strong> Enter the proposed fraction count and use the planned physical D0.1cc dose or try different doses for that fractionation. Green shows a positive reserve. Orange means no reserve remains. After independent review, a trial dose with a positive reserve can inform a proposed planning goal to discuss with the dosimetrist.</li>
+        <li><strong>Course 2.</strong> Enter the proposed fraction count and use the planned physical D0.1cc dose or try different doses for that fractionation.</li>
+        <li><strong>Results.</strong> Green shows a positive reserve. Orange means no reserve remains. After independent review, a trial dose with a positive reserve can inform a proposed planning goal to discuss with the dosimetrist.</li>
       </ol>
     </section>
     <footer>By CC · March 10, 2026</footer>
