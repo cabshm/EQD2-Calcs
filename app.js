@@ -13,6 +13,9 @@ const els = {
   eqd22: document.getElementById("eqd22"),
   total: document.getElementById("total"),
   reserve: document.getElementById("reserve"),
+  reserveBox: document.getElementById("reserveBox"),
+  reserveStatus: document.getElementById("reserveStatus"),
+  error: document.getElementById("error"),
   summary: document.getElementById("summary"),
   copyBtn: document.getElementById("copyBtn")
 };
@@ -29,8 +32,7 @@ function round(x) {
 }
 
 function getNumber(value) {
-  const n = Number(value);
-  return Number.isFinite(n) ? n : 0;
+  return String(value).trim() === "" ? NaN : Number(value);
 }
 
 function findRecovery(row, intervalKey) {
@@ -50,12 +52,28 @@ function findRecovery(row, intervalKey) {
   return 0;
 }
 
+const neuralOars = new Set([
+  "Brachial Plexus",
+  "Brainstem",
+  "Cauda Equina",
+  "Optic Chiasm",
+  "Optic Nerve",
+  "Sacral Plexus",
+  "Spinal Cord"
+]);
+
 function updateSuggestion() {
 
   const row = OAR_DATA.find((x) => x.OAR === els.oar.value);
   if (!row) return;
 
   els.limit.value = row["D0.1cc EQD2 limit"] ?? "";
+  els.ab.value = neuralOars.has(row.OAR) ? 2 : 3;
+  updateRecovery();
+}
+
+function updateRecovery() {
+  const row = OAR_DATA.find((x) => x.OAR === els.oar.value);
   els.recovery.value = findRecovery(row, els.interval.value);
 
   compute();
@@ -71,15 +89,23 @@ function compute() {
   const rec = getNumber(els.recovery.value);
   const limit = getNumber(els.limit.value);
 
-  if (f1 <= 0 || f2 <= 0 || ab <= 0) {
-    els.eqd21.innerText = "Invalid";
-    els.eqd21corr.innerText = "Invalid";
-    els.eqd22.innerText = "Invalid";
-    els.total.innerText = "Invalid";
-    els.reserve.innerText = "Invalid";
-    els.summary.textContent = "Please enter valid fractions and alpha/beta values.";
+  if (![d1, f1, d2, f2, ab, rec, limit].every(Number.isFinite) ||
+      d1 < 0 || d2 < 0 || limit < 0 || ab <= 0 || rec < 0 || rec > 100 ||
+      !Number.isInteger(f1) || !Number.isInteger(f2) || f1 < 1 || f2 < 1) {
+    for (const output of [els.eqd21, els.eqd21corr, els.eqd22, els.total, els.reserve]) {
+      output.textContent = "—";
+    }
+    delete els.reserveBox.dataset.state;
+    els.reserveStatus.textContent = "";
+    els.error.textContent = "Enter nonnegative doses and limit, positive whole fraction counts, a positive α/β ratio, and a TRF from 0 to 100%.";
+    els.error.hidden = false;
+    els.summary.textContent = "";
+    els.copyBtn.disabled = true;
     return;
   }
+
+  els.error.hidden = true;
+  els.copyBtn.disabled = false;
 
   const dpf1 = d1 / f1;
   const dpf2 = d2 / f2;
@@ -100,28 +126,32 @@ function compute() {
   els.eqd22.innerText = round(eqd22) + " Gy";
   els.total.innerText = round(total) + " Gy";
 
-  els.reserve.innerText =
-    reserve < 0 ? "NO EQD2 Reserve" : round(reserve) + " Gy";
+  const hasReserve = reserve > 0;
+  const reserveAmount = hasReserve && reserve < 0.005 ? "<0.01 Gy" : round(reserve) + " Gy";
+  const reserveStatus = hasReserve ? "Reserve available" : "No reserve";
+  els.reserve.textContent = reserveAmount;
+  els.reserveStatus.textContent = reserveStatus;
+  els.reserveBox.dataset.state = hasReserve ? "positive" : "none";
 
   els.summary.textContent =
 `OAR: ${els.oar.value}
-Time interval: ${els.interval.options[els.interval.selectedIndex].text}
+Time since previous treatment: ${els.interval.options[els.interval.selectedIndex].text}
 D0.1cc EQD2 limit: ${round(limit)} Gy
-Recovery factor: ${round(rec)} %
+Time Recovery Factor: ${round(rec)}%
 
-Course 1 dose: ${round(d1)} Gy in ${f1} fractions
+Course 1 physical D0.1cc: ${round(d1)} Gy in ${f1} fractions
 Course 1 EQD2: ${round(eqd21)} Gy
-Course 1 EQD2 time corrected: ${round(corrected)} Gy
+Course 1 D0.1cc EQD2 after TRF: ${round(corrected)} Gy
 
-Course 2 dose: ${round(d2)} Gy in ${f2} fractions
+Course 2 physical D0.1cc: ${round(d2)} Gy in ${f2} fractions
 Course 2 EQD2: ${round(eqd22)} Gy
 
 Total EQD2: ${round(total)} Gy
-EQD2 Reserve: ${reserve < 0 ? "NO EQD2 Reserve" : round(reserve) + " Gy"}`;
+Remaining EQD2 D0.1cc reserve: ${reserveAmount} (${reserveStatus})`;
 }
 
 els.oar.addEventListener("change", updateSuggestion);
-els.interval.addEventListener("change", updateSuggestion);
+els.interval.addEventListener("change", updateRecovery);
 
 document.querySelectorAll("input").forEach((input) => {
   input.addEventListener("input", compute);
