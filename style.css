@@ -19,6 +19,8 @@ input, select { width: 100%; min-width: 0; min-height: 36px; margin-top: 3px; pa
 .metric[data-state="none"] { background: #ffedd5; border-color: #f4ae67; color: #7c2d12; }
 .label, #reserveStatus { font-size: 0.8rem; }
 .value { font-size: 1.25rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.reserve .label, #reserveStatus { font-size: 0.9rem; font-weight: 700; }
+.reserve .value { font-size: 1.4rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 14px; margin-top: 8px; }
 button { border: 0; border-radius: 6px; padding: 7px 10px; background: #305496; color: white; font: inherit; cursor: pointer; }
 button:disabled { opacity: 0.55; cursor: default; }
