@@ -17,6 +17,7 @@ const els = {
   reserveStatus: document.getElementById("reserveStatus"),
   error: document.getElementById("error"),
   summary: document.getElementById("summary"),
+  clearBtn: document.getElementById("clearBtn"),
   copyBtn: document.getElementById("copyBtn")
 };
 
@@ -74,7 +75,7 @@ function updateSuggestion() {
 
 function updateRecovery() {
   const row = OAR_DATA.find((x) => x.OAR === els.oar.value);
-  els.recovery.value = findRecovery(row, els.interval.value);
+  els.recovery.value = els.interval.value ? findRecovery(row, els.interval.value) : "";
 
   compute();
 }
@@ -89,7 +90,9 @@ function compute() {
   const rec = getNumber(els.recovery.value);
   const limit = getNumber(els.limit.value);
 
-  if (![d1, f1, d2, f2, ab, rec, limit].every(Number.isFinite) ||
+  const incomplete = [els.oar, els.interval, els.dose1, els.fx1, els.dose2, els.fx2, els.ab, els.recovery, els.limit]
+    .some((field) => field.value === "");
+  if (incomplete || ![d1, f1, d2, f2, ab, rec, limit].every(Number.isFinite) ||
       d1 < 0 || d2 < 0 || limit < 0 || ab <= 0 || rec < 0 || rec > 100 ||
       !Number.isInteger(f1) || !Number.isInteger(f2) || f1 < 1 || f2 < 1) {
     for (const output of [els.eqd21, els.eqd21corr, els.eqd22, els.total, els.reserve]) {
@@ -98,7 +101,7 @@ function compute() {
     delete els.reserveBox.dataset.state;
     els.reserveStatus.textContent = "";
     els.error.textContent = "Enter nonnegative doses and limit, positive whole fraction counts, a positive α/β ratio, and a TRF from 0 to 100%.";
-    els.error.hidden = false;
+    els.error.hidden = incomplete;
     els.summary.textContent = "";
     els.copyBtn.disabled = true;
     return;
@@ -170,4 +173,15 @@ els.copyBtn.addEventListener("click", async () => {
 
 });
 
+els.clearBtn.addEventListener("click", () => {
+  for (const field of [els.oar, els.interval, els.limit, els.recovery, els.dose1, els.fx1, els.dose2, els.fx2, els.ab]) {
+    field.value = "";
+  }
+  compute();
+  els.summary.closest("details").open = false;
+  els.oar.focus();
+});
+
+els.oar.selectedIndex = 1;
+els.interval.selectedIndex = 1;
 updateSuggestion();

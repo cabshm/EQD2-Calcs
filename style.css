@@ -23,6 +23,7 @@ input, select { width: 100%; min-width: 0; min-height: 36px; margin-top: 3px; pa
 .reserve .value { font-size: 1.4rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 14px; margin-top: 8px; }
 button { border: 0; border-radius: 6px; padding: 7px 10px; background: #305496; color: white; font: inherit; cursor: pointer; }
+#clearBtn { margin-left: auto; }
 button:disabled { opacity: 0.55; cursor: default; }
 summary { cursor: pointer; padding: 6px 0; }
 pre { margin: 0; padding: 8px; white-space: pre-wrap; background: #f6f8fb; border-radius: 6px; }

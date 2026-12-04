@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Reirradiation EQD2 Reserve Calculator</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="data.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <main class="container">
@@ -17,8 +17,9 @@
     <section class="card" aria-labelledby="settings-title">
       <h2 id="settings-title">Organ at risk and dose assumptions <span>(Steps 1 and 2)</span></h2>
       <div class="fields oar-fields">
-          <div><label for="oarSelect">Organ at risk</label><select id="oarSelect"></select></div>
+          <div><label for="oarSelect">Organ at risk</label><select id="oarSelect"><option value="" disabled>Select an OAR</option></select></div>
           <div><label for="timeSelect">Time since previous treatment</label><select id="timeSelect">
+            <option value="" disabled>Select an interval</option>
             <option value="<3mo">&lt; 3 months</option>
             <option value="3-6mo">3–6 months</option>
             <option value="6mo-1yr">6 months–1 year</option>
@@ -80,6 +81,7 @@
           <summary>View full results summary</summary>
           <pre id="summary"></pre>
         </details>
+        <button id="clearBtn" type="button">Clear All</button>
       </div>
     </section>
 
